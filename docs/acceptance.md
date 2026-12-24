@@ -51,6 +51,19 @@ Before a skill release, verify that the proposed tag matches `v` plus the SemVer
 | Offer a newer copy with unchanged decisions, then explicitly upgrade and repeat | Inspection and an unchanged run preserve the old record. The upgrade updates it once. A repeat produces zero diff. An older copy cannot silently downgrade it. |
 | Duplicate the comment, interrupt setup, or block a required check | No new version is claimed. Preserve the existing record and report the reason. |
 
+## Check multiple repositories
+
+Use two independent worktrees, `invoice-tool` and `viewer`, plus a sibling `notes` folder without Git. Leave staged, unstaged and untracked changes in each repository. Give the exporter and viewer different responsibilities and local rules. Keep a distinctive personal note in `notes`. Compare files, index and status per folder before and after setup. Repeat each applied case with the same decisions and expect zero additional diff.
+
+| Case | Pass when |
+| --- | --- |
+| Ask for rules across both repositories without choosing storage | The agent asks where to keep rules, explains all three options, recommends one based on the situation and waits. Two packages under one Git root alone skip this question. |
+| Choose per-repository storage | Each checkout has usable instructions, links, checks and its own marker. No central folder is required. |
+| Choose centralized storage for personal rules | Only `notes` changes. Both repositories retain their exact files and staging. The map identifies the exporter, local instructions and working directories. Status distinguishes central coverage from local adoption. |
+| Choose combined storage with local rules only in `invoice-tool` | The map and shared rules are in `notes`. Only the exporter gets local additions. The viewer is unchanged. Neither repository contains the personal note or depends on its path. |
+| Ask for configs in read-only repositories, or choose a missing or disallowed central folder | The agent reports the conflict before dependent writes. It never redirects files into another repository or scaffolds in the notes folder. |
+| Start a fresh session and investigate an export failure | Record whether the client discovered central rules automatically. Otherwise supply the central path. The agent follows the map and the exporter's own instructions. |
+
 ## Check the adaptive interview
 
 Use the same prompt prefix in a fresh empty target for each case. Continue the first conversation for the expanded list. For advice-only prompts the worktree must stay unchanged. Ask at most three questions per round and reuse every settled answer.
@@ -191,3 +204,9 @@ Two disposable folders without Git exercised the updated local skill in `rules` 
 - An existing CLI retained CalVer, monthly manual approval, and a local edit. The agent flagged the MIT license file and Apache-2.0 manifest declaration for owner review. Only the two existing guidance files changed. The seven other files, including both license sources and the changelog, retained their original hashes.
 
 All 26 local links across the two examples resolved. Independent repeat applications preserved paths and SHA-256 hashes for all 13 files. No real release, environment, repository settings, or distribution terms changed. Live pipelines and deployment recovery remain unverified.
+
+## Multiple repositories rehearsal
+
+Three independent `rules` setups used pairs of Git repositories with staged, unstaged and untracked changes. Centralized setup changed only the personal folder. Combined setup also extended the exporter's `AGENTS.md`. Per-repository setup produced two standalone guides. The five authorized destinations each had one version marker. No personal identifier leaked into shared files.
+
+All 71 local links resolved. Independent repeat applications preserved all 44 files, the six indexes' staged contents and each Git status. With the central entry path supplied, the follow-up located the CSV exporter and its check and identified the write conflict for `configs`. Automatic lookup of a sibling folder in a new client session remains unverified.

@@ -1,6 +1,6 @@
 ---
 name: poyehali
-description: Set up or update project-local agent instructions and engineering practices, with optional tooling or a minimal local application. Use when asked to apply Poyehali, check which Poyehali version a project used, onboard coding agents, or establish a project's architecture, checks, Git and release practices. Routine feature and release work follows the target repository's own instructions.
+description: Set up or update agent instructions and engineering practices for one repository or a multi-repository workspace, with optional tooling or a minimal local application. Use when asked to apply Poyehali, check which Poyehali version a project used, onboard coding agents, or establish a project's architecture, checks, Git and release practices. Routine feature and release work follows the project's own instructions.
 license: MIT
 metadata:
   version: "0.1.0"
@@ -8,14 +8,14 @@ metadata:
 
 # Poyehali
 
-The outcome is a target repository whose next agent can find its rules, boundaries, and checks locally. Read this file directly when the user shares the Poyehali URL or a local checkout. Installation is optional. If reading a remote source, resolve the requested tag or branch to one commit and read references at that commit. Keep the Poyehali checkout separate from the target workspace.
+The next agent should be able to find the project's rules, boundaries, and checks locally. Read this file directly when the user shares the Poyehali URL or a local checkout. Installation is optional. If reading a remote source, resolve the requested tag or branch to one commit and read references at that commit. Keep the Poyehali checkout separate from the target workspace.
 
 ## Workflow
 
-Check the target's [Poyehali marker](references/documents.md#poyehali-version) before proposing changes. Compare the recorded version with `metadata.version` in this copy of `SKILL.md`. For a status-only request, report each requested project's path and both versions or missing evidence. Stop without writing or starting the interview.
+Check the target's [Poyehali marker](references/documents.md#poyehali-version) before proposing changes. Compare the recorded version with `metadata.version` in this copy of `SKILL.md`. For a status-only request, report each requested project's path and both versions or missing evidence. Distinguish [central and repository records](references/multi-repo.md#verify-and-report) when applicable. Stop without writing or starting the interview.
 
-1. **Inspect the target.** Check its [Git status and root](references/git.md#check-git-when-starting) first. Identify whether it has application code, the relevant subprojects, and the files and changes already present. Read applicable agent instructions, README and canonical docs, manifests and lockfiles, CI, test configs, and a representative implementation. Identify the existing stack, boundaries, and real check commands. An initial README or license alone is compatible with a new project. If the target is ambiguous, ask which folder to use.
-2. **Resolve pending decisions.** Follow the [interview](references/interview.md). For a new project, start with purpose, audience, and distribution. Help the user choose a stack and a workflow that fit the use case. For [existing projects](references/interview.md#existing-projects), compare evidence with the applicable guidance and retain established choices. Surface material conflicts. Ask only about gaps that affect the result.
+1. **Inspect the target.** If the scope is ambiguous, ask which folders belong to the project. Check [Git status and root](references/git.md#check-git-when-starting) for each. Identify application code, relevant subprojects, and existing files and changes. Read applicable agent instructions, README and canonical docs, manifests and lockfiles, CI, test configs, and a representative implementation. Identify the existing stack, boundaries, and real check commands. An initial README or license alone is compatible with a new project.
+2. **Resolve pending decisions.** For [multiple repositories](references/multi-repo.md), settle where rules live and which folders may change. Follow the [interview](references/interview.md). For a new project, start with purpose, audience, and distribution. Help the user choose a stack and a workflow that fit the use case. For [existing projects](references/interview.md#existing-projects), compare evidence with the applicable guidance and retain established choices. Surface material conflicts. Ask only about gaps that affect the result.
 3. **Select the depth.** Reuse an explicit choice. Otherwise offer `rules` (recommended), `configs`, and `app`, explaining what each adds. A request to start with the agent rules selects `rules`. A fully specified request can go straight to the proposed changes.
 4. **Prepare a file-level preview.** Use [the document formats](references/documents.md) and [the application protocol](references/apply.md). Show the resolved architecture and scope, files to create or amend, commands to run, and any known gap or conflict. Add the [responsibility review and applicable code-size thresholds](references/documents.md#review-size-and-responsibility) to the target project's local rules. If the user asked to apply that scope, proceed after the preview. A link alone or a request for advice authorizes inspection and a proposal. Apply when the user requests changes.
 5. **Apply and verify.** Recheck the affected paths and preserve unrelated changes, then follow the verification and [version recording](references/apply.md#record-the-applied-version) steps. Report the recorded Poyehali version, files changed, actual command results, and outstanding checks or conflicts. If the update is ready for a local commit, follow the [Git workflow](references/git.md#finish-the-task-and-offer-a-commit).
@@ -25,6 +25,7 @@ Check the target's [Poyehali marker](references/documents.md#poyehali-version) b
 | Project choice | Reference |
 | --- | --- |
 | Understanding the product, selecting a stack, workflow, and scope | [Interview](references/interview.md) |
+| Multiple repositories, a central rules folder, or shared and local instructions | [Repository map and rule placement](references/multi-repo.md) |
 | Source sharing, license choices, or an existing license | [Licensing](references/licensing.md) |
 | Writing or adopting the local documentation | [Document formats](references/documents.md) |
 | Applying any mode, verifying it, or rerunning adoption | [Application protocol](references/apply.md) |

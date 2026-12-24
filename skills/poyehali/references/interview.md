@@ -9,6 +9,10 @@ Read existing rules and implementation before asking. Keep a working list of fac
 - Recalculate after each round. Drop a question once the prompt, the repository, or an answer settles it. A user can accept the recommendations for the remaining decisions.
 - Use the sequence below as a decision guide. Reuse the requested mode from the start. Offer it last when open, or earlier if it would avoid irrelevant questions. Defer optional choices and identify what they block. Resolve only decisions needed for the planned writes. A complete prompt can go straight to preview.
 
+## Where the rules belong
+
+When the project spans multiple repositories, ask [where to keep the rules](multi-repo.md) as soon as the layout is known. Offer all three options together, recommend one with a reason, and reuse an explicit or recorded choice. This decision is independent of setup depth. Skip it for a single repository with several packages.
+
 ## New projects
 
 Start with the product. Ask only for the parts missing from the brief. In an empty project with no answers yet, the first round might look like this.

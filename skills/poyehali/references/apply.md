@@ -5,7 +5,7 @@
 - Render the result for the decisions already made. Name the target, mode, and each intended create or edit. List the checks you can actually run and any prerequisites. Mention the Git workflow the target will use. Mark already-satisfied items as unchanged and omit them from the writes.
 - Find the project-owned document serving each purpose in [the document formats](documents.md). In an existing `AGENTS.md`, add or amend at most one section using the markers defined there. Keep existing content and ordering outside it. When the agreed update adds a new review requirement, include it in the existing local guidance. Keep an already complete file byte-for-byte.
 - Treat an existing managed section as project content. Preserve additions and update only text affected by a resolved decision. Preview any [version marker](documents.md#poyehali-version) change, including a first stamp on older rules. Avoid timestamps, generated progress logs, and formatting churn.
-- Work in the authorized directory. For a split project with more than one Git root, change each explicitly authorized location only when it is available. Record the other side as planned when it is outside the available workspace.
+- For [multiple repositories](multi-repo.md), preview reads, writes and checks by folder. Apply the chosen placement to every document, adapter and version record. A read-only repository can supply evidence without receiving files.
 
 ## Separate setup from publication
 

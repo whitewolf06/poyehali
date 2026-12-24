@@ -4,6 +4,7 @@
 
 - In the intended target, use `git rev-parse --show-toplevel` to find the worktree root. Compare it with the requested scope. A target subfolder can belong to an existing repository, and a worktree can have a `.git` file.
 - In a worktree, use `git status --short --branch --untracked-files=all` to see the branch and existing staged, unstaged, and untracked changes. Remember the baseline for paths you will touch. An initialized repository without a first commit is valid. If the root or branch is ambiguous, resolve the scope before changing Git state.
+- In [read-only repositories](multi-repo.md#apply-the-choice), use `git --no-optional-locks status --short --branch --untracked-files=all` to avoid writing an optional index refresh. Compare each worktree and index separately.
 - If Git reports that the target is outside a repository, propose `git init` for a new standalone project and run it when authorized. If Git itself is unavailable or Git status fails for another reason, report the limitation and continue setup that does not depend on Git.
 
 ## Choose the integration workflow

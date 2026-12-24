@@ -4,6 +4,8 @@ Use this reference after resolving the project scope, stack, and setup mode. Wri
 
 ## Choose the canonical files
 
+For [multiple repositories](multi-repo.md), apply these paths and markers only in the chosen rules folders. Reference existing project guides from the central folder by repository label and path. Keep private paths and notes out of shared repositories.
+
 | Subject | Default path for a new project | Look for in an existing project |
 | --- | --- | --- |
 | Agent instructions and reading order | `AGENTS.md` | Root and scoped agent instructions |
