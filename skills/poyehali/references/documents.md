@@ -24,6 +24,7 @@ Adapt this section to the actual project. Its example links assume the default p
 
 ```markdown
 <!-- poyehali:start -->
+<!-- poyehali:version={version} -->
 ## Working in this project
 
 - Read [architecture](docs/architecture.md) before changing a module boundary, [coding standards](docs/coding-standards.md) for the code you touch, and [quality checks](docs/quality.md) before reporting results. Read scoped instructions for the directories you edit.
@@ -38,6 +39,12 @@ Add one or two essential project-specific rules when an agent needs them on ever
 
 For Claude Code, leave a working instruction setup in place. When the selected client needs an adapter and a root `CLAUDE.md` is absent, create it with `@AGENTS.md` as its only line. If a committed Claude instructions file is already used, add the appropriate relative `@` import only if it does not already load the same rules. Preserve the file's existing guidance and surface incompatible instructions before adding an import. Treat user-local configuration as read-only. [Claude Code imports](https://code.claude.com/docs/en/memory#import-additional-files)
 
+### Poyehali version
+
+Place one version comment on the line after the opening marker in the target root's `AGENTS.md`. Replace `{version}` with the exact SemVer string from `metadata.version` in the [skill being applied](../SKILL.md). Keep the existing boundary lines, including legacy pairs. If the rules already live elsewhere, the block can contain just the comment. Do not duplicate it in adapters or nested instructions.
+
+When the comment is absent, an existing block or an explicit Poyehali source record in the architecture guide indicates earlier adoption with an unknown skill version. Report any known revision separately. Without evidence, report “no record found”. An installed skill alone says nothing about adoption. Treat duplicate, misplaced or malformed version comments as conflicts.
+
 ## Architecture
 
 Use the following headings where the corresponding decisions apply.
@@ -45,7 +52,7 @@ Use the following headings where the corresponding decisions apply.
 - **Purpose and scope** — State the outcome, audience, and intended distribution in plain language. Name important external dependencies or existing interfaces. Link to confirmed [license terms](licensing.md) when relevant. Capture an unresolved rights question only where it affects distribution.
 - **Current or planned shape** — Record the selected stack, layout, entry points, and roles of UI, state, application or domain code, and I/O where applicable. Record why shared state needs a store when one is chosen. For browser pages, name the routes that need indexing and their rendering mode. For combined applications, distinguish repository layout from runtime boundaries.
 - **Module and data boundaries** — List the main components with their responsibilities, allowed dependencies, shared interfaces, and data owners. For split projects, spell out which side owns API validation and which side consumes the contract. Name the code directories only when known or explicitly planned.
-- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Add the source tag or commit of Poyehali. Use `local checkout` when the source revision is unknown or the skill includes uncommitted changes. Keep the version stable on a rerun with unchanged decisions unless the user requested a source update.
+- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Record the Poyehali source tag or commit alongside the decisions. Use `local checkout` for a copied skill with unknown revision or uncommitted source changes. Follow the [same update rules as the version marker](apply.md#record-the-applied-version).
 
 ## Coding standards
 

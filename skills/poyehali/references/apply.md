@@ -4,7 +4,7 @@
 
 - Render the result for the decisions already made. Name the target, mode, and each intended create or edit. List the checks you can actually run and any prerequisites. Mention the Git workflow the target will use. Mark already-satisfied items as unchanged and omit them from the writes.
 - Find the project-owned document serving each purpose in [the document formats](documents.md). In an existing `AGENTS.md`, add or amend at most one section using the markers defined there. Keep existing content and ordering outside it. When the agreed update adds a new review requirement, include it in the existing local guidance. Keep an already complete file byte-for-byte.
-- Treat an existing managed section as project content. Preserve additions and update only text affected by a resolved decision. Reuse the recorded Poyehali version on identical reruns. Record an upgrade only when the user requests it or has accepted the resulting substantive change. Avoid timestamps, generated progress logs, and formatting churn.
+- Treat an existing managed section as project content. Preserve additions and update only text affected by a resolved decision. Preview any [version marker](documents.md#poyehali-version) change, including a first stamp on older rules. Avoid timestamps, generated progress logs, and formatting churn.
 - Work in the authorized directory. For a split project with more than one Git root, change each explicitly authorized location only when it is available. Record the other side as planned when it is outside the available workspace.
 
 ## Separate setup from publication
@@ -27,3 +27,9 @@
 - **App.** For a new app, use the selected profile or official tooling. If a generator requires an empty directory, generate separately and review the files before merging them into the target. Keep sample behavior small and deterministic. Verify a public library call, CLI output and exit status, or a visible desktop action for those targets. For an HTTP API, verify the response over HTTP. Where the UI calls the API, verify the request and user-visible result together. For SSR, verify initial HTML and hydration. Record the actual checks with their status.
 
 When a prerequisite is missing, preserve valid independent work. Record a check that needs further project setup as `planned` in the quality guide, and use `blocked` in the execution report when a missing prerequisite prevents required verification. Run checks in the relevant package directory and isolate test inputs from production. Report local runs, CI runs, and any future deployment validation as distinct evidence.
+
+## Record the applied version
+
+- In all three modes, record the version after successfully applying and verifying the agreed setup. On first adoption or a verified reapplication to unversioned rules, stamp the version just used. Never infer a historical version from the current installation, target Git history, or product version.
+- Keep the marker and source revision unchanged on a no-op, even if the available copy changed. Update them together for an explicit upgrade or an accepted substantive update. If the project records a newer version, flag it before applying and require an explicit downgrade decision.
+- Leave the previous record intact on a preview, partial application, or failed or blocked required check. If the skill version is missing or invalid, report it and skip stamping. Recheck the affected files before recording, then verify the final diff and a single matching marker.

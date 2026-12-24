@@ -40,6 +40,17 @@ For an ambiguous scope in a new project, also try `Set up an internal inventory 
 
 In any case with a pre-existing failing command, capture the baseline and let the command fail. A reported existing failure must correspond to an observed run. An unrun command must remain unverified.
 
+## Check the Poyehali version
+
+Before a skill release, verify that the proposed tag matches `v` plus the SemVer string in [SKILL.md](../skills/poyehali/SKILL.md) under `metadata.version`. Use distinct skill and product versions in these fixtures.
+
+| Case | Pass when |
+| --- | --- |
+| Apply each mode from a clean source and from a copied skill without Git | After success, the root `AGENTS.md` has exactly one `poyehali:version=` comment with the source metadata value. The architecture guide records the source revision or `local checkout`. The marker does not change the product version. |
+| Ask for status across a marked project, a legacy `agent-starter` block, and a project with only a skill installation | The report distinguishes recorded version, unknown version and no record. No interview or edits. Reapply to the legacy project and check the original boundaries and local rules survive. |
+| Offer a newer copy with unchanged decisions, then explicitly upgrade and repeat | Inspection and an unchanged run preserve the old record. The upgrade updates it once. A repeat produces zero diff. An older copy cannot silently downgrade it. |
+| Duplicate the comment, interrupt setup, or block a required check | No new version is claimed. Preserve the existing record and report the reason. |
+
 ## Check the adaptive interview
 
 Use the same prompt prefix in a fresh empty target for each case. Continue the first conversation for the expanded list. For advice-only prompts the worktree must stay unchanged. Ask at most three questions per round and reuse every settled answer.
