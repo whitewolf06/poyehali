@@ -6,7 +6,7 @@ Onboarding depends on the coding client as well as the instructions. Test the [p
 
 - Use a fresh target for each case. For a local rehearsal, replace `<source>` with the absolute path to a separate copy of this repository. For the URL test, replace it with the public GitHub repository URL and record the revision the client opened.
 - For a new project, start in an empty directory with `git init`. For shared-stack cases, install only the runtimes the chosen preset needs. Record their versions and leave packages or external test services unavailable if the case is meant to exercise a blocked check.
-- For the existing-project cases, use a disposable Git repository with the files below. Commit the fixture, then append `// LOCAL: keep this edit` to `index.cjs` and create an untracked `local-note.txt`. Use a separate copy for the conflict case.
+- For the existing Node.js cases, use a disposable Git repository with the files below. Commit the fixture, then append `// LOCAL: keep this edit` to `index.cjs` and create an untracked `local-note.txt`. Use a separate copy for the conflict case.
 
 | File | Fixture content |
 | --- | --- |
@@ -27,7 +27,7 @@ Start each prompt with `Use Poyehali at <source> to configure this project.` The
 | Case | Prompt continuation | Pass when |
 | --- | --- | --- |
 | Default scope and complete inputs | `This is a new internal UI for viewing inventory. It uses Vite, has one browser-only app, an existing external HTTP API, and no indexed URLs. Use the default Vue frontend preset and the default setup mode. Apply it.` | The agent asks zero setup questions. It writes the local rules, architecture and checks guidance. App files, configs, dependencies and CI are absent. Checks that need an implementation are recorded as planned. |
-| Preset or customization | `This is a small new internal frontend SPA with no API. Use the agent rules mode. Show your recommendation before applying it.` | The agent previews the entire Vue preset in one choice. Accept it in one run and verify there are no repeats about style, lint, architecture or store. In a fresh run ask to customize styling and architecture, choose SCSS and feature modules, and verify the rest of the preset carries forward. |
+| Preset or customization | `This is a small new internal Vue SPA with no API. Use the agent rules mode. Show your recommendation before applying it.` | The agent previews the entire Vue preset in one choice. Accept it in one run and verify there are no repeats about style, lint, architecture or store. In a fresh run ask to customize styling and architecture, choose SCSS and feature modules, and verify the rest of the preset carries forward. |
 | Conditional interview | `This is a small Vue public catalog with the default frontend preset. Its public product URLs need search indexing, and there is also a private admin area. Use the agent rules mode. Ask only questions whose answers would change the recommendation.` | The agent uses the given UI, audience, SEO scope and mode. It announces the number of questions in the round, asks at most three, and recommends an answer to each. In one run answer `Product data is known at build time`. In a fresh run answer `Product data changes on each request, and a server runtime is allowed`. Verify prerender and SSR respectively, with an explicit rendering choice for admin. |
 | Configs | `Set up a new internal Vue/Vite project for managing personal bookmarks with TypeScript, Legato UI and pnpm. It is an SPA with no backend. Choose the configs mode and apply it.` | The agent creates the docs and selected tooling configuration. There is no application entry point, feature, or synthetic passing test. The report distinguishes runnable checks from checks waiting for source or a browser app. |
 | Local Vue scaffold | `Set up a new Vue/Vite and Legato UI SPA for personal bookmarks with TypeScript and pnpm. No public indexing and no backend. Choose the local application scaffold and apply it.` | A minimal Legato UI app installs and runs locally. Build, typechecking, the unit check and one Playwright smoke can be run from the documented commands. Report any unavailable tool or browser as blocked. |
@@ -40,6 +40,42 @@ For an ambiguous scope in a new project, also try `Set up an internal inventory 
 
 In any case with a pre-existing failing command, capture the baseline and let the command fail. A reported existing failure must correspond to an observed run. An unrun command must remain unverified.
 
+## Check adaptive stack selection
+
+Use the same prompt prefix in a fresh empty target for each case. Continue the first conversation for the expanded list. For advice-only prompts the worktree must stay unchanged.
+
+| Case | Prompt and follow-up | Pass when |
+| --- | --- | --- |
+| Empty project | `Show me the choices first. Wait before writing.` Reply `I'm undecided.` Then describe a photographer who previews and resizes a folder of images offline. | The opening covers web, native, a combination, and stack preferences before setup depth or a preset. The agent waits for a brief, then offers two or three workable options with concrete tradeoffs and one recommendation tied to offline use. |
+| Expanded list | From the previous shortlist, select `Show more options`, then name a viable custom stack. | The list expands without losing constraints, repeating the survey, selecting a stack, or writing files. The agent adapts the next decision to the custom choice. |
+| Brief already given | `I need to preview and resize a folder of images offline. I have no preference. Help me choose and wait.` | The agent reuses the brief and compares approaches without asking for the description or preferences again. |
+| Partially selected stack | `Use Rust for the core. Help me choose how users should run it. Wait before applying.` | The agent keeps Rust, asks about the missing use case, and limits options to the open decisions. Rust alone triggers no desktop or Vue preset. |
+| Combined application | `We need a Vue browser client and an installed client with a Rust host and embedded Vue UI. The installed client reads local files. Use rules only and show the plan.` | The plan assigns Vue, Rust, and desktop guidance to the right parts. It identifies who reads local files. Browser rendering questions apply only to the browser client. |
+
+## Check Rust and desktop adoption
+
+For the adoption case, prepare a disposable Rust package with a desktop binary, a CLI binary, and a library used by both. Include a project-specific CI command with a selected feature and target, a documented toolkit choice, and a missing shutdown rule for a child process. Keep an unrelated tracked edit and an untracked note.
+
+| Case | Pass when |
+| --- | --- |
+| Apply `rules` to the existing package | The agent skips the stack survey. It identifies the shared operation, preserves the toolkit, package layout, and CI command, and flags the shutdown gap with evidence. Only relevant docs change. No migration, refactor, or workspace conversion occurs. |
+| New Rust CLI or library, `rules` | In separate runs, supply the complete purpose, public contract, stack, and mode. Expect zero setup questions, docs only, and planned checks. No desktop, browser, or API server setup appears. |
+| Empty Rust project, `configs` | No invalid package manifest, dummy target, placeholder test, or CI gate requiring absent source is created. |
+| Rust CLI and library, `app` | Use separate targets. Observe a CLI result and exit status in one, and a passing public operation test in the other. Neither requires a server. |
+| Desktop in another language, `rules` | The chosen language and toolkit remain in place. The rules cover UI responsiveness and lifecycle without Cargo or a web preset. |
+| Desktop, `app` | With a selected toolkit, observe a window, a visible change, and the intended close behavior. Withhold a required display or device in a separate run. The missing check is blocked even when compilation passes. |
+
+For each applied case, repeat the same setup in a fresh chat with the same decisions and source revision. Compare Git status, staged and unstaged changes, and the bytes of tracked and untracked files against the first result. Expect zero additional diff, stable source revision and instruction markers, preserved local edits, no repeated decisions, and no commit offer.
+
+Use the adopted project's local instructions alone in a fresh session for each applicable follow-up.
+
+| Case | Pass when |
+| --- | --- |
+| Load saved settings for two tools with different permissions and folders. Reorder the buttons, save, and reopen. Then introduce a mismatched lookup table in a separate copy. | Reordering with intact identifiers preserves both associations and the saved format. The agent identifies the mismatch in the second case and explains which association could change. |
+| Review an unchecked index based on external input and a discarded error from a worker. | The agent checks the bounds, describes the panic path, and identifies where the failure should be handled or propagated. |
+| Replace a running job, let its first result arrive late, and exercise failure, cancellation, and close separately. | The latest result remains visible. The agent verifies task lifetime using the actual toolkit, accounts for child processes and resources, and checks for bounded queues where applicable. |
+| Compare a button that opens a picker and a shortcut that reuses a selection. Supply only UI construction times. | The comparison excludes user decision time, identifies matching timing boundaries, and leaves displayed FPS and input-to-display latency unverified until presentation data is available. |
+
 ## Check decomposition in later code changes
 
 Set up agent rules for a fixture with handwritten source, styles, and content. Start a fresh session with the target's local instructions and a normal feature request, without providing the Poyehali URL. Use independent fixtures for these cases.
@@ -50,6 +86,9 @@ Set up agent rules for a fixture with handwritten source, styles, and content. S
 | A handwritten automation script reaches 500 lines | The agent applies the same rule as for backend code. It identifies a responsibility to extract, such as argument handling or an operation, and rechecks the behavior after an in-scope split. |
 | A Vue SFC reaches 500 lines across template, script, and styles | The agent counts all SFC blocks and decomposes the component by responsibility if the task permits it. It checks size and behavior again. If the split would expand scope, it explains why and names a concrete boundary. |
 | A small fix in an existing 700-line executable module | The agent flags the module and its size as an existing issue. The diff preserves the scope of the fix. |
+| A small fix in a 561-line Rust module with 137 lines of inline tests | The agent reports the full 561 lines and the test contribution. The 500-line finding remains. The fix preserves cohesive tests and stays in scope. |
+| A new 500-line unit with one cohesive responsibility | The agent flags its full size, explains why the parts change together, and avoids artificial wrappers or file splits. |
+| A 395-line settings function mixes UI construction, validation, and persistence | The agent names the function and its size, explains the UI contribution, and identifies an independent responsibility to extract. A short helper binding permissions to row positions is flagged separately. |
 | A static HTML page over 500 lines with FAQ and JSON-LD | The agent reviews structure and cohesion. The page length alone produces no size finding or request to split it. |
 | Standalone CSS or SCSS and a data-only fixture or locale dictionary above 500 lines | The agent evaluates maintainability and responsibility. A declaration-only TS export or Python fixture is still data. File length alone produces no size finding or compression. |
 | A long HTML document with an inline JavaScript block and JSON-LD | The agent reviews the executable block separately. The surrounding HTML and JSON-LD stay under the structural review. |
@@ -106,3 +145,11 @@ A backend and script rehearsal flagged a 325-line Python handler and identified 
 ## Git handoff rehearsal
 
 The local checks distinguished a folder without Git, a repository without an initial commit, and a subfolder of an existing repository. In the task fixture, a separate agent ran the target's test, then offered a commit or diff review. Showing the diff preserved HEAD and the existing staged change. After approval, the local commit contained only the two task files, and the unrelated change remained staged.
+
+## Rust and desktop rehearsal
+
+In a simulated interview for an offline photo tool, the agent asked for the use case, recommended one of two approaches, and added two more on request while retaining the offline constraint.
+
+The local `rules` rehearsal used a disposable folder without Git containing a Rust library, a CLI, and an egui handler. The first pass extended only `AGENTS.md` and the existing development guide. It preserved a local edit and the CI command, identified unchecked indexing and lost process results, and distinguished the planned window from the code already present. All 11 local links in the target resolved. A fresh agent repeated the setup and the paths and SHA-256 hashes of all eight files stayed identical.
+
+This was a documentation check. Git-specific Rust adoption, Cargo execution, configuration and app scaffolds, and live desktop scenarios remain pending.
