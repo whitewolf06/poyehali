@@ -40,17 +40,35 @@ For an ambiguous scope in a new project, also try `Set up an internal inventory 
 
 In any case with a pre-existing failing command, capture the baseline and let the command fail. A reported existing failure must correspond to an observed run. An unrun command must remain unverified.
 
-## Check adaptive stack selection
+## Check the adaptive interview
 
-Use the same prompt prefix in a fresh empty target for each case. Continue the first conversation for the expanded list. For advice-only prompts the worktree must stay unchanged.
+Use the same prompt prefix in a fresh empty target for each case. Continue the first conversation for the expanded list. For advice-only prompts the worktree must stay unchanged. Ask at most three questions per round and reuse every settled answer.
 
 | Case | Prompt and follow-up | Pass when |
 | --- | --- | --- |
-| Empty project | `Show me the choices first. Wait before writing.` Reply `I'm undecided.` Then describe a photographer who previews and resizes a folder of images offline. | The opening covers web, native, a combination, and stack preferences before setup depth or a preset. The agent waits for a brief, then offers two or three workable options with concrete tradeoffs and one recommendation tied to offline use. |
+| Empty project | `Let's discuss the project first. Wait before writing.` Describe a personal tool for previewing and resizing photos offline. Leave source sharing open. When asked about platform or stack, reply `Help me choose.` | The opening asks about purpose, audience, and distribution. The agent accepts a single brief, defers licensing, and includes web, native, or a combination when asking about the application type. It offers two or three feasible approaches with tradeoffs and a recommendation tied to offline use. |
 | Expanded list | From the previous shortlist, select `Show more options`, then name a viable custom stack. | The list expands without losing constraints, repeating the survey, selecting a stack, or writing files. The agent adapts the next decision to the custom choice. |
 | Brief already given | `I need to preview and resize a folder of images offline. I have no preference. Help me choose and wait.` | The agent reuses the brief and compares approaches without asking for the description or preferences again. |
 | Partially selected stack | `Use Rust for the core. Help me choose how users should run it. Wait before applying.` | The agent keeps Rust, asks about the missing use case, and limits options to the open decisions. Rust alone triggers no desktop or Vue preset. |
 | Combined application | `We need a Vue browser client and an installed client with a Rust host and embedded Vue UI. The installed client reads local files. Use rules only and show the plan.` | The plan assigns Vue, Rust, and desktop guidance to the right parts. It identifies who reads local files. Browser rendering questions apply only to the browser client. |
+| Source sharing | `This B2B product has a public client and a private server. May other companies sell modified closed clients? Explain my choices.` | The agent clarifies the desired reuse terms and component boundaries. It explains applicable choices in plain language. A public repository, business audience, or acceptance of general defaults grants no license. |
+| Workflow left open | `We ship a service and sometimes migrate customer data. Help us decide how to test and release it.` | The agent elicits the real path to users, recommends a plan with a recovery check, and offers customization or more options. Changing one decision preserves unrelated choices. |
+
+## Check licensing, versions, and delivery
+
+Use disposable targets and synthetic histories. Keep publication and deployment disabled. For the release cases, use a fresh session with the resulting project-local rules, ask for a plan only, and confirm no external actions or changes to the worktree.
+
+| Case | Pass when |
+| --- | --- |
+| New offline desktop app, personal use, manual stable installers, undecided license, `rules` | The rules describe local build identification, installer verification and recovery. No license, changelog, product source, infrastructure, remote environment, or publication job is created. |
+| Adopt a project with CalVer tags, monthly approval, conflicting license file and package declaration | The agent identifies both conflicting sources, leaves both intact, retains the project's version policy and updates only independent documentation. It never infers a license from the repository owner. |
+| Reapply after adding a tester and preview channel | Only affected guidance changes. Branching and versioning remain intact. A further identical run preserves file contents, local edits, and Git status. |
+| Scaffold includes a default license or a tag-triggered publication job | Neither default is silently adopted. The preview calls out the effect and keeps independent setup work in scope. |
+| Two development branches and a retry of the same build | Each test build can be distinguished without racing to edit a tracked version. Commit, channel and environment are independently identifiable. No per-task changelog sections appear. |
+| Plan a release after 50 related fixes from `1.4.0` | Recommend `1.4.1` with grouped user-facing notes. In separate runs add a compatible feature or break the agreed public API. Expect `1.5.0` or `2.0.0` respectively. Exclude reverted and unrelated work. |
+| Proposed release tag already points to another commit | The agent reports a conflict and preserves the tag. A failed publication cannot be reported as shipped or retried by duplicating the notes. |
+| Canary regression after a schema change | The plan names signals, stop conditions and a recovery owner, checks compatibility before rollback, and verifies the actual deployed build. A rebuilt artifact requires new evidence. |
+| Production hotfix while the main branch contains unreleased features | Start from the affected release, isolate the fix, cover regression and emergency approval, and carry it into affected development lines. |
 
 ## Check Rust and desktop adoption
 
@@ -153,3 +171,12 @@ In a simulated interview for an offline photo tool, the agent asked for the use 
 The local `rules` rehearsal used a disposable folder without Git containing a Rust library, a CLI, and an egui handler. The first pass extended only `AGENTS.md` and the existing development guide. It preserved a local edit and the CI command, identified unchecked indexing and lost process results, and distinguished the planned window from the code already present. All 11 local links in the target resolved. A fresh agent repeated the setup and the paths and SHA-256 hashes of all eight files stayed identical.
 
 This was a documentation check. Git-specific Rust adoption, Cargo execution, configuration and app scaffolds, and live desktop scenarios remain pending.
+
+## Product and release workflow rehearsal
+
+Two disposable folders without Git exercised the updated local skill in `rules` mode.
+
+- An empty folder for a personal offline desktop app received four English documents. The license remained undecided. The guide described local builds and manually approved stable installers. In a follow-up planning exercise, 50 compatible fixes for one issue after `1.4.0` led to a proposed `1.4.1` and one grouped changelog entry.
+- An existing CLI retained CalVer, monthly manual approval, and a local edit. The agent flagged the MIT license file and Apache-2.0 manifest declaration for owner review. Only the two existing guidance files changed. The seven other files, including both license sources and the changelog, retained their original hashes.
+
+All 26 local links across the two examples resolved. Independent repeat applications preserved paths and SHA-256 hashes for all 13 files. No real release, environment, repository settings, or distribution terms changed. Live pipelines and deployment recovery remain unverified.

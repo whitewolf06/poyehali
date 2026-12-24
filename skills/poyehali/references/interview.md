@@ -7,16 +7,23 @@ Read existing rules and implementation before asking. Keep a working list of fac
 - Start each round with the known decisions and the number of questions in that round. Ask at most three independent or related questions at a time. Wait for the answer where the next decision depends on it.
 - Ask in the user's language and accept free-form answers. For decisions with alternatives, give two or three plausible choices with tradeoffs and recommend one. Use an interactive question tool when available. A numbered chat message works in any client.
 - Recalculate after each round. Drop a question once the prompt, the repository, or an answer settles it. A user can accept the recommendations for the remaining decisions.
-- An optional choice can remain deferred if it affects no files or commands in the selected mode. Label it as open in the proposed architecture. Resolve scope, the relevant stack and topology, and other choices that affect the planned writes before applying.
+- Use the sequence below as a decision guide. Reuse the requested mode from the start. Offer it last when open, or earlier if it would avoid irrelevant questions. Defer optional choices and identify what they block. Resolve only decisions needed for the planned writes. A complete prompt can go straight to preview.
 
 ## New projects
 
-Start with the kind of application and any stack preferences, before setup depth or a preset. Ask only the missing parts. When the application type is open, include web, native, and a combination explicitly. If the user has already asked for help choosing, go straight to the use case.
+Start with the product. Ask only for the parts missing from the brief. In an empty project with no answers yet, the first round might look like this.
 
-> The project is empty. I have two questions.
+> The project is empty. I have three questions. A short description in your own words is enough.
 >
-> 1. What are we building? A web app, a native app, a combination, or something else like a CLI, API, or library?
-> 2. Do you already prefer a language, framework, or combination? “I'm not sure yet” is fine.
+> 1. What should someone be able to do with it?
+> 2. Who is it for? Yourself (B2Me), individual customers (B2C), businesses (B2B), an internal team, a community, or a mix?
+> 3. How do you plan to share the product and its source? Private, open source, open core, visible with restrictions, or still undecided?
+
+Accept a single answer covering multiple questions. Treat the audience labels as examples. A personal tool can be open source and a business can sell open source software. Clarify pricing or distribution channels only when they change the plan. Use the [licensing guide](licensing.md) if rights are relevant. An undecided license can wait while local work proceeds.
+
+### Application and stack
+
+Ask which kind of application the user wants and whether they prefer any languages or frameworks. When open, explicitly include web, native, a combination, and other options like a CLI, API, or library. Accept “help me choose” and move directly to recommendations when the use case is clear.
 
 - **Known choices.** Keep partial answers. Rust alone leaves the application type open. A desktop app alone leaves the language open. For a mixed project, clarify what runs where only if it changes the design. A web UI inside an installed app and two separately delivered clients have different needs.
 - **Undecided.** If the brief is missing, ask for a sentence or two about who will use the product and what they need to do. Wait for the answer. Reuse an existing description. Ask about a constraint only if it changes the options. For example, establish the target OS before recommending a platform-specific toolkit.
@@ -25,20 +32,32 @@ Start with the kind of application and any stack preferences, before setup depth
 
 ## Existing projects
 
-Skip the opening survey. Identify the actual languages, entry points, clients, services, and tools in scope. For each relevant part, review every applicable recommendation in the matching profiles against project instructions, code, manifests, tests, and CI. Use the general document guidance for stacks without a profile.
+Skip the opening survey. Identify the actual languages, entry points, clients, services, and tools in scope. Review applicable recommendations against project instructions, code, manifests, tests, and CI. Inspect available license and notice files, Git history and tags, version sources, release notes, deployment workflows, and existing runbooks. Distinguish intended targets from verified deployments. A missing file or inaccessible setting alone cannot establish a policy.
 
 - Keep verified conventions and intentional differences. An alternative to a profile default can already meet the same need.
 - In the preview, summarize what is covered, identify gaps with file evidence, and propose the smallest in-scope changes. Distinguish missing documentation from missing behavior. In `rules`, record a missing check as planned. Report implementation issues separately.
 - Ask about conflicts only when they affect the requested result. A profile review alone does not authorize a migration, refactor, or change in setup depth. Use the new-project questions only for genuinely open choices in a requested new component.
 
-## Remaining decisions
+## Architecture and tools
 
-1. **Depth.** Offer the modes below if the user has left the deliverable open.
-2. **Vue preset.** For a new web frontend using Vue or a requested default web preset, offer **Use the preset** (recommended) or **Customize** if conventions remain open. Preview the [Vue preset](vue.md#default-preset) including Vue 3, strict TypeScript, pnpm, Legato UI, Antfu's ESLint preset, plain CSS, the recommended architecture and when Pinia would be used. Accepting the preset or requesting defaults resolves those choices in one answer. Preserve any explicit overrides.
-3. **Browser rendering.** Only for browser-facing pages, determine which routes need indexing or link previews and when their data is available. For Vue, recommend Vite SPA for a closed UI, Nuxt prerender for build-time public content, Nuxt SSR for request-time public content, and route-specific rendering when both types coexist. A static-only host constrains rendering and server routes.
-4. **Desktop, CLI, or library.** For a desktop app, resolve relevant platforms, local integrations and what runs in the background using the [desktop guidance](native-desktop.md). For a CLI or library, identify its callers and input/output contract. Skip browser-specific questions for these targets.
-5. **Backend and layout.** When server logic is needed, determine whether the UI and API need independent delivery, and where data and contracts belong. For a small Vue fullstack with one runtime, propose Nuxt server routes. For a separate API with an open stack, offer Python/FastAPI first and Go/`net/http` as a full alternative. A Python-dependent workload favors FastAPI. An existing Go team or a self-contained Go service favors Go. Choose repository layout separately from the runtime layout. Default to one repository for a new split UI/API owned by the same team, with separate app folders. Accept separate repositories when the user chooses them and name the target of each change.
-6. **Verification.** Derive the baseline from real scripts and CI. Determine the first critical operation, plus any device, DB, migration, contract, or SSR check that changes the requirements. Use applicable profile defaults for a new project. Ask only when the answer affects the selected mode or a rule the agent must follow.
+- **Vue preset.** For a new web frontend using Vue or a requested default web preset, offer **Use the preset** (recommended) or **Customize** if conventions remain open. Preview the [Vue preset](vue.md#default-preset) including Vue 3, strict TypeScript, pnpm, Legato UI, Antfu's ESLint preset, plain CSS, the recommended architecture and when Pinia would be used. Accepting the preset or requesting defaults resolves those choices in one answer. Preserve any explicit overrides.
+- **Browser rendering.** Only for browser-facing pages, determine which routes need indexing or link previews and when their data is available. For Vue, recommend Vite SPA for a closed UI, Nuxt prerender for build-time public content, Nuxt SSR for request-time public content, and route-specific rendering when both types coexist. A static-only host constrains rendering and server routes.
+- **Desktop, CLI, or library.** For a desktop app, resolve relevant platforms, local integrations and what runs in the background using the [desktop guidance](native-desktop.md). For a CLI or library, identify its callers and input/output contract. Skip browser-specific questions for these targets.
+- **Backend and layout.** When server logic is needed, determine whether the UI and API need independent delivery, and where data and contracts belong. For a small Vue fullstack with one runtime, propose Nuxt server routes. For a separate API with an open stack, offer Python/FastAPI first and Go/`net/http` as a full alternative. A Python-dependent workload favors FastAPI. An existing Go team or a self-contained Go service favors Go. Choose repository layout separately from the runtime layout. Default to one repository for a new split UI/API owned by the same team, with separate app folders. Accept separate repositories when the user chooses them and name the target of each change.
+
+## How changes reach users
+
+If the workflow is unclear and affects setup, invite a description in the user's own words.
+
+> How does an update reach users? Tell me who checks it, where they try it, and what happens if it goes wrong.
+
+Use the answer to recommend one coherent plan. Start with the project's [Git workflow](git.md), [version and build identity](versioning.md), [local and target environments](environments.md), and [release process](releases.md) where there is a deliverable. Add [rollout and recovery](deployment.md) for deployed systems. Choose each practice independently based on the cost of failure, frequency of changes, and actual collaboration needs. Team size alone never selects a preset.
+
+When choices remain, offer **Accept recommendations**, **Customize** or **Show alternatives**. Only revisit the choices the user wants to change. A new reviewer may warrant a pull request. A need to test migrations may warrant staging even for one developer. Neither decision automatically changes versioning or release cadence. When a project grows, update only the affected decisions.
+
+## Verification and depth
+
+Derive the baseline from real scripts and CI. Determine the first critical operation, plus any device, DB, migration, contract, or SSR check that changes the requirements. Use applicable profile defaults for a new project. Applying a default does not require a confirmation round. Offer the modes below only if the deliverable is still open.
 
 | Mode | Result |
 | --- | --- |

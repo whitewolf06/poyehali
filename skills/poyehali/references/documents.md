@@ -10,6 +10,7 @@ Use this reference after resolving the project scope, stack, and setup mode. Wri
 | Responsibilities and architecture decisions | `docs/architecture.md` | Architecture overview, module map, or active decision records |
 | Implementation conventions | `docs/coding-standards.md` | Development guide, contributing guide, or stack-specific rules |
 | Commands, acceptance criteria, and Git workflow | `docs/quality.md` | Test guide, contributor guide, or CI documentation |
+| Build identity, release and recovery when applicable | A section of `docs/quality.md` | Release guide, operations runbook, or relevant sections of an existing guide |
 
 Keep an existing document as the canonical source when it already serves the purpose. One existing guide may cover several subjects. Link directly to its relevant sections and add missing information there. Use the default path when the subject has no suitable home and the path is available. Change only the sections relevant to the agreed scope.
 
@@ -41,10 +42,10 @@ For Claude Code, leave a working instruction setup in place. When the selected c
 
 Use the following headings where the corresponding decisions apply.
 
-- **Purpose and scope** — State the outcome and audience in one or two sentences. Name important external dependencies or existing interfaces.
+- **Purpose and scope** — State the outcome, audience, and intended distribution in plain language. Name important external dependencies or existing interfaces. Link to confirmed [license terms](licensing.md) when relevant. Capture an unresolved rights question only where it affects distribution.
 - **Current or planned shape** — Record the selected stack, layout, entry points, and roles of UI, state, application or domain code, and I/O where applicable. Record why shared state needs a store when one is chosen. For browser pages, name the routes that need indexing and their rendering mode. For combined applications, distinguish repository layout from runtime boundaries.
 - **Module and data boundaries** — List the main components with their responsibilities, allowed dependencies, shared interfaces, and data owners. For split projects, spell out which side owns API validation and which side consumes the contract. Name the code directories only when known or explicitly planned.
-- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Add the source tag or commit of Poyehali, or `local checkout` if the source has no known revision. Keep the version stable on a rerun with unchanged decisions unless the user requested a source update.
+- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Add the source tag or commit of Poyehali. Use `local checkout` when the source revision is unknown or the skill includes uncommitted changes. Keep the version stable on a rerun with unchanged decisions unless the user requested a source update.
 
 ## Coding standards
 
@@ -91,6 +92,18 @@ Availability describes the project. Execution results belong in the setup report
 ### Git workflow
 
 Write the project-specific [Git workflow](git.md) into the local quality or contributor guide and link to it from `AGENTS.md`. Reuse established project rules. For the default workflow, persist the initial worktree check, the choice to commit or review the diff, explicit approval after review, and the exception for a task that already includes commit authorization. Record selective staging, the message format, and separate authorization for push. The local rules must be usable without reading Poyehali again.
+
+Include the chosen integration branch, review requirements, and release tag convention where applicable. State which actions can trigger automation and which require separate authorization.
+
+### Builds and releases
+
+Keep a short procedure in the existing guide. Use `docs/release.md` when the process needs a dedicated runbook and no existing document serves that purpose. Link the chosen section from the local reading order. Include only applicable decisions.
+
+- **Identification** — Record the [version source](versioning.md), how to select the next version, how to identify a development build and its revision, and where testers can find that information.
+- **Delivery** — Describe local use, selected [environments and channels](environments.md), the [release cycle](releases.md), approval owner, checks, and when to update the public changelog. Distinguish routine development from publishing a version.
+- **Recovery** — Give the chosen [rollout](deployment.md), success and stop criteria, verification after delivery, and recovery or hotfix steps. Link real workflows and commands where known. Mark prerequisites still needed.
+
+Write the selected procedure in the target's own terms. Omit unused options, team-size labels, live build numbers, and guessed infrastructure. Keep the product version distinct from the onboarding source revision.
 
 ## Maintain the rules
 
