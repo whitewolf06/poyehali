@@ -4,12 +4,15 @@ Use this reference after resolving the project scope, stack, and setup mode. Wri
 
 ## Choose the canonical files
 
+For [multiple repositories](multi-repo.md), apply these paths and markers only in the chosen rules folders. Reference existing project guides from the central folder by repository label and path. Keep private paths and notes out of shared repositories.
+
 | Subject | Default path for a new project | Look for in an existing project |
 | --- | --- | --- |
 | Agent instructions and reading order | `AGENTS.md` | Root and scoped agent instructions |
 | Responsibilities and architecture decisions | `docs/architecture.md` | Architecture overview, module map, or active decision records |
 | Implementation conventions | `docs/coding-standards.md` | Development guide, contributing guide, or stack-specific rules |
 | Commands, acceptance criteria, and Git workflow | `docs/quality.md` | Test guide, contributor guide, or CI documentation |
+| Build identity, release and recovery when applicable | A section of `docs/quality.md` | Release guide, operations runbook, or relevant sections of an existing guide |
 
 Keep an existing document as the canonical source when it already serves the purpose. One existing guide may cover several subjects. Link directly to its relevant sections and add missing information there. Use the default path when the subject has no suitable home and the path is available. Change only the sections relevant to the agreed scope.
 
@@ -23,6 +26,7 @@ Adapt this section to the actual project. Its example links assume the default p
 
 ```markdown
 <!-- poyehali:start -->
+<!-- poyehali:version={version} -->
 ## Working in this project
 
 - Read [architecture](docs/architecture.md) before changing a module boundary, [coding standards](docs/coding-standards.md) for the code you touch, and [quality checks](docs/quality.md) before reporting results. Read scoped instructions for the directories you edit.
@@ -37,14 +41,20 @@ Add one or two essential project-specific rules when an agent needs them on ever
 
 For Claude Code, leave a working instruction setup in place. When the selected client needs an adapter and a root `CLAUDE.md` is absent, create it with `@AGENTS.md` as its only line. If a committed Claude instructions file is already used, add the appropriate relative `@` import only if it does not already load the same rules. Preserve the file's existing guidance and surface incompatible instructions before adding an import. Treat user-local configuration as read-only. [Claude Code imports](https://code.claude.com/docs/en/memory#import-additional-files)
 
+### Poyehali version
+
+Place one version comment on the line after the opening marker in the target root's `AGENTS.md`. Replace `{version}` with the exact SemVer string from `metadata.version` in the [skill being applied](../SKILL.md). Keep the existing boundary lines, including legacy pairs. If the rules already live elsewhere, the block can contain just the comment. Do not duplicate it in adapters or nested instructions.
+
+When the comment is absent, an existing block or an explicit Poyehali source record in the architecture guide indicates earlier adoption with an unknown skill version. Report any known revision separately. Without evidence, report “no record found”. An installed skill alone says nothing about adoption. Treat duplicate, misplaced or malformed version comments as conflicts.
+
 ## Architecture
 
 Use the following headings where the corresponding decisions apply.
 
-- **Purpose and scope** — State the outcome and audience in one or two sentences. Name important external dependencies or existing interfaces.
-- **Current or planned shape** — Record the selected stack and layout. For UI projects, name the roles of routes, UI, state, application or domain code, and I/O. Record why shared state needs a store when one is chosen. Name the routes that need indexing and their rendering mode. For UI plus API, distinguish repository layout from runtime boundaries.
+- **Purpose and scope** — State the outcome, audience, and intended distribution in plain language. Name important external dependencies or existing interfaces. Link to confirmed [license terms](licensing.md) when relevant. Capture an unresolved rights question only where it affects distribution.
+- **Current or planned shape** — Record the selected stack, layout, entry points, and roles of UI, state, application or domain code, and I/O where applicable. Record why shared state needs a store when one is chosen. For browser pages, name the routes that need indexing and their rendering mode. For combined applications, distinguish repository layout from runtime boundaries.
 - **Module and data boundaries** — List the main components with their responsibilities, allowed dependencies, shared interfaces, and data owners. For split projects, spell out which side owns API validation and which side consumes the contract. Name the code directories only when known or explicitly planned.
-- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Add the source tag or commit of Poyehali, or `local checkout` if the source has no known revision. Keep the version stable on a rerun with unchanged decisions unless the user requested a source update.
+- **Decisions** — Record choices and why they matter. Link to any existing decision records. Mark each relevant planned decision or undecided boundary explicitly. Record the Poyehali source tag or commit alongside the decisions. Use `local checkout` for a copied skill with unknown revision or uncommitted source changes. Follow the [same update rules as the version marker](apply.md#record-the-applied-version).
 
 ## Coding standards
 
@@ -64,9 +74,10 @@ Put these checks in the project's coding standards, with a short instruction in 
 - Review static HTML pages, including FAQ and JSON-LD, standalone stylesheets such as CSS and SCSS, and purely declarative data or content for structure, readability, and cohesion. This includes dictionaries, locales, lesson catalogs, and data-only fixtures, even when exported from JS or TS. Keep these files outside the line thresholds. Flag or split them when a specific structural change makes them easier to maintain.
 - In a document or data file with embedded behavior, review and count executable units separately, such as an inline JavaScript block. Treat JSON-LD and similar declarative payloads as data. Count an authored Vue SFC as a UI component, including its template, script, and style blocks.
 - Before editing, note the size of affected code or components that fall under the thresholds. Compare their physical lines before and after, including comments and blank lines. Skip generated, vendor, bundle, and lock files. Measure large changed components, classes, functions, and methods from their first to last line. When one contributes to a finding, give its name and size. Apply any project-specific limits for those units.
+- When inline tests, declarative UI blocks, or a large function account for much of a finding, explain their contribution alongside the full physical count. Keep those lines in the total. Identify independently changing responsibilities and flag correctness risks even in short units.
 - **301–499 lines of applicable code or component source.** Flag it in the task summary with its before and after counts. Name a responsibility that could move into its own unit, or explain why keeping this cohesive code together serves the current task.
-- **500 lines or more of applicable code or component source.** Flag this as a stronger issue. If the task added a file or executable unit at this size, took it across the threshold, or substantially grew an already oversized one, decompose it by responsibility before finishing when the split fits the task. If a split is blocked or requires expanding scope, report the constraint and the concrete boundary to extract. For a narrow fix in an already oversized file or unit, report the existing size and concern without turning the fix into a broad refactor.
-- Extract a named unit with a clear owner, interface, or reason to change. Keep nearby code together when it serves that same purpose. Avoid numbered fragments, pass-through helpers, or moving styles simply to lower the count. Recheck the size and affected behavior after a split.
+- **500 lines or more of applicable code or component source.** Flag this as a stronger issue. If the task added a file or executable unit at this size, took it across the threshold, or substantially grew an already oversized one, decompose it by responsibility before finishing when the split fits the task. If a split is blocked or requires expanding scope, report the constraint and the concrete boundary to extract. If no independent responsibility exists, explain what makes the unit cohesive. For a narrow fix in an already oversized file or unit, report the existing size and concern without turning the fix into a broad refactor.
+- Favor correctness and clarity. Extend the existing file while the code serves the same purpose. For a split, name the responsibility and why it changes independently. Avoid numbered fragments, pass-through helpers, or moving styles simply to lower the count. Recheck the size and affected behavior after a split.
 
 These thresholds guide code review. Add an automated size gate only if the project has one or the user chooses it.
 
@@ -90,6 +101,18 @@ Availability describes the project. Execution results belong in the setup report
 ### Git workflow
 
 Write the project-specific [Git workflow](git.md) into the local quality or contributor guide and link to it from `AGENTS.md`. Reuse established project rules. For the default workflow, persist the initial worktree check, the choice to commit or review the diff, explicit approval after review, and the exception for a task that already includes commit authorization. Record selective staging, the message format, and separate authorization for push. The local rules must be usable without reading Poyehali again.
+
+Include the chosen integration branch, review requirements, and release tag convention where applicable. State which actions can trigger automation and which require separate authorization.
+
+### Builds and releases
+
+Keep a short procedure in the existing guide. Use `docs/release.md` when the process needs a dedicated runbook and no existing document serves that purpose. Link the chosen section from the local reading order. Include only applicable decisions.
+
+- **Identification** — Record the [version source](versioning.md), how to select the next version, how to identify a development build and its revision, and where testers can find that information.
+- **Delivery** — Describe local use, selected [environments and channels](environments.md), the [release cycle](releases.md), approval owner, checks, and when to update the public changelog. Distinguish routine development from publishing a version.
+- **Recovery** — Give the chosen [rollout](deployment.md), success and stop criteria, verification after delivery, and recovery or hotfix steps. Link real workflows and commands where known. Mark prerequisites still needed.
+
+Write the selected procedure in the target's own terms. Omit unused options, team-size labels, live build numbers, and guessed infrastructure. Keep the product version distinct from the onboarding source revision.
 
 ## Maintain the rules
 
