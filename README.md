@@ -133,6 +133,8 @@
 | [Antigravity](https://antigravity.google/docs/skills) | `.agents/skills/poyehali/` | Ожидает проверки |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/poyehali/` | Ожидает проверки |
 
+Для версии 0.2.0 в Codex Desktop локально проверили сверку проекта без записи, обновление правил с 0.1.0 и настройку Vue без UI-кита. При повторной настройке существующего проекта файлы и индекс Git не изменились. Полную проверку режимов `configs` и `app` для этой версии пока не проводили.
+
 Если Claude загружает `CLAUDE.md`, попроси агента добавить в него импорт `AGENTS.md`. Так Claude прочитает общие правила вместе со своими инструкциями. [Инструкции проекта в Claude Code](https://code.claude.com/docs/en/memory#share-one-file-with-other-coding-tools)
 
 Сценарии и результаты проверок собраны в [приёмке релиза](docs/acceptance.md). Проект распространяется по [лицензии MIT](LICENSE).
