@@ -1,6 +1,12 @@
 # Project documents
 
-Use this reference after resolving the project scope, stack, and setup mode. Write in the language already used by the project's engineering docs, or the language of the onboarding request for a new project. Keep the rules specific enough that an agent can follow them in a new session using only the target checkout.
+Use the discovery and version guidance during inspection. Write documents only after resolving scope, stack and setup mode. Write in the language already used by the project's engineering docs, or the language of the onboarding request for a new project. Keep the rules specific enough that an agent can follow them in a new session using only the target checkout.
+
+## Find the effective instructions
+
+Start at the actual workspace entry point. Trace the root and path-specific instructions for the affected files, including redirects, client adapters and any agreed [central map](multi-repo.md#make-the-next-task-work). Follow explicit references within scope. Flag cycles, outdated links, inconsistent copies and missing destinations. Check exact filename case. Only claim automatic loading when verified for this client.
+
+For each relevant instruction file, distinguish team policy from personal preferences and machine constraints. Within a Git worktree, check tracked paths with `git ls-files --stage -- <path>`, status for staged and untracked files, and `git check-ignore -v -- <path>` for ignored ones. Git visibility alone does not determine ownership. Warn when private notes could be staged or are already tracked, without disclosing their contents. Keep personal details out of shared files. Do not move, untrack, delete or change ignore rules as a side effect. Where ownership matters and is unclear, resolve it before writing.
 
 ## Choose the canonical files
 
@@ -22,18 +28,18 @@ Use repository-relative links to real files and headings. Record facts from the 
 
 In an existing `AGENTS.md`, put Poyehali's additions in a single section bounded by `<!-- poyehali:start -->` and `<!-- poyehali:end -->` on separate lines. An existing pair of `<!-- agent-starter:start -->` and `<!-- agent-starter:end -->` marks the same section. Reuse that pair in place when present. Treat mixed or duplicated pairs as a conflict. Preserve instructions outside the section and omit rules already covered elsewhere in the file. In a new project put the section under a single `# Agent instructions` heading.
 
-Adapt this section to the actual project. Its example links assume the default paths.
+Use the root as a short entry point. Test it against an ordinary task. Can the agent locate the affected area, choose the right check and see where approval is needed without reading an entire release guide? Link to the owning section with a trigger for reading it. Count required reading through imports and redirects when looking for duplication. Keep useful project rules regardless of line count. Propose removals separately. The example assumes the default paths.
 
 ```markdown
 <!-- poyehali:start -->
 <!-- poyehali:version={version} -->
 ## Working in this project
 
-- Read [architecture](docs/architecture.md) before changing a module boundary, [coding standards](docs/coding-standards.md) for the code you touch, and [quality checks](docs/quality.md) before reporting results. Read scoped instructions for the directories you edit.
+- Read scoped instructions for the paths you edit. Consult [architecture](docs/architecture.md) when changing a boundary.
 - Keep changes within the requested feature and preserve unrelated work. Agree changes to shared interfaces, ownership, or the requested scope before implementing them.
-- Before finishing, review the responsibilities of the changed files. Use the coding standards to apply size thresholds to executable code, including backend modules and scripts, and to UI components. Review static HTML, standalone styles, and declarative data or content for structure and cohesion.
-- Run the available checks that cover the changed behavior. In your summary name the actual commands and results, and explain any required check you could not run.
-- Check Git status before editing and follow the [local Git workflow](docs/quality.md#git-workflow) before making a commit.
+- Review changed code for independent responsibilities and follow the [project's size rules](docs/coding-standards.md).
+- Choose [checks](docs/quality.md) for the behavior at risk. Report what ran, the outcome, and what still needs verification.
+- Check Git status before editing. Follow [local approval rules](docs/quality.md#git-workflow) before staging, committing or publishing.
 <!-- poyehali:end -->
 ```
 
@@ -46,6 +52,8 @@ For Claude Code, leave a working instruction setup in place. When the selected c
 Place one version comment on the line after the opening marker in the target root's `AGENTS.md`. Replace `{version}` with the exact SemVer string from `metadata.version` in the [skill being applied](../SKILL.md). Keep the existing boundary lines, including legacy pairs. If the rules already live elsewhere, the block can contain just the comment. Do not duplicate it in adapters or nested instructions.
 
 When the comment is absent, an existing block or an explicit Poyehali source record in the architecture guide indicates earlier adoption with an unknown skill version. Report any known revision separately. Without evidence, report “no record found”. An installed skill alone says nothing about adoption. Treat duplicate, misplaced or malformed version comments as conflicts.
+
+Report the target path, last recorded application, known source revision and the version of the copy being used. Identify a working-tree marker as local when it differs from the index or committed version. Do not stage it. If a separate installation is relevant and accessible, identify its path and metadata separately. Keep “no record found” distinct from an unknown version or an invalid record. A commit ID, installed copy or product version cannot fill a missing marker. Compare valid versions by SemVer precedence. A newer copy does not prove that rules are stale, and a matching version does not prove they still fit. Only [record a version after verification](apply.md#record-the-applied-version).
 
 ## Architecture
 
@@ -68,39 +76,50 @@ Use the selected stack references as a starting point and preserve verified loca
 
 ### Review size and responsibility
 
-Put these checks in the project's coding standards, with a short instruction in the relevant `AGENTS.md`. The default line thresholds apply across stacks to handwritten executable code and UI components. Executable code includes backend handlers and services, workers, command-line tools, and build or automation scripts. Review a file according to its role, including when code and data share an extension. Use established project thresholds for eligible code and components where they exist.
+Keep a short reminder in `AGENTS.md` and the actual criteria in the coding standards. Preserve project limits, their scope, counting method, exceptions and enforcement. Check lint and CI configuration against the written policy. Surface conflicts instead of quietly relaxing a limit.
 
-- Give each component, class, function, and module a single responsibility. Look for independently changing concerns such as rendering, orchestration, validation, domain decisions and I/O. Preserve readable whitespace and formatting in code and styles. Treat compression solely to reduce line counts as a readability problem.
-- Review static HTML pages, including FAQ and JSON-LD, standalone stylesheets such as CSS and SCSS, and purely declarative data or content for structure, readability, and cohesion. This includes dictionaries, locales, lesson catalogs, and data-only fixtures, even when exported from JS or TS. Keep these files outside the line thresholds. Flag or split them when a specific structural change makes them easier to maintain.
-- In a document or data file with embedded behavior, review and count executable units separately, such as an inline JavaScript block. Treat JSON-LD and similar declarative payloads as data. Count an authored Vue SFC as a UI component, including its template, script, and style blocks.
-- Before editing, note the size of affected code or components that fall under the thresholds. Compare their physical lines before and after, including comments and blank lines. Skip generated, vendor, bundle, and lock files. Measure large changed components, classes, functions, and methods from their first to last line. When one contributes to a finding, give its name and size. Apply any project-specific limits for those units.
-- When inline tests, declarative UI blocks, or a large function account for much of a finding, explain their contribution alongside the full physical count. Keep those lines in the total. Identify independently changing responsibilities and flag correctness risks even in short units.
-- **301–499 lines of applicable code or component source.** Flag it in the task summary with its before and after counts. Name a responsibility that could move into its own unit, or explain why keeping this cohesive code together serves the current task.
-- **500 lines or more of applicable code or component source.** Flag this as a stronger issue. If the task added a file or executable unit at this size, took it across the threshold, or substantially grew an already oversized one, decompose it by responsibility before finishing when the split fits the task. If a split is blocked or requires expanding scope, report the constraint and the concrete boundary to extract. If no independent responsibility exists, explain what makes the unit cohesive. For a narrow fix in an already oversized file or unit, report the existing size and concern without turning the fix into a broad refactor.
-- Favor correctness and clarity. Extend the existing file while the code serves the same purpose. For a split, name the responsibility and why it changes independently. Avoid numbered fragments, pass-through helpers, or moving styles simply to lower the count. Recheck the size and affected behavior after a split.
+During setup or review, inspect comparable files in the chosen stack. For unfamiliar or contested practices, check first-party guidance for the relevant version when available. Record a useful source alongside a decision. Offline, rely on local examples and label uncertain advice. Reuse this decision during normal edits. Distinguish a limit on functions, methods or statements from a limit on a whole file.
 
-These thresholds guide code review. Add an automated size gate only if the project has one or the user chooses it.
+**What to measure.** For changed handwritten code and UI components, compare physical lines before and after, including blanks and comments. Include backend modules, workers, CLIs and scripts. Note the name and size of a substantial function or class when it drives a finding. Skip generated, vendor, bundle and lock files. Apply a project's own counting method separately when needed.
+
+- Count a Vue single-file component as a whole and explain the share of template, logic and styles when relevant. Likewise, account for inline Rust tests or declarative UI without subtracting them. Keep related parts together when they change together.
+- Review static HTML, standalone CSS or SCSS, dictionaries, locales and data-only fixtures by structure and cohesion outside the numeric levels, regardless of extension. Inspect embedded executable blocks separately. JSON-LD is data.
+
+**Default review levels.** Use these only where the project has no applicable rule. They guide judgment and do not create a CI gate.
+
+| Physical lines | Review |
+| --- | --- |
+| Up to 300 | Review correctness and responsibilities as usual. |
+| 301–499 | Look more closely at growth, branching and unrelated changes. Report concrete concerns only. |
+| 500–999 | Explicitly assess whether a split would improve maintenance or testing. For new or substantially expanded code, briefly explain the decision. |
+| 1000+ | Perform the same assessment. To keep the unit intact, give a concrete reason why the parts belong together and what a split would cost. For a narrow fix, distinguish existing debt and identify any follow-up separately. |
+
+**What to change.** Give each module, component, class and function a clear responsibility. At any size, look for independent reasons to change, especially mixed rendering, orchestration, domain rules and I/O. Flag correctness problems even in a short helper. Name the boundary and benefit before extracting anything. A local function may suffice. Split where it helps and fits the task, then recheck size and behavior. Otherwise keep cohesive code intact or identify the refactor that needs separate scope. Preserve readable formatting. Never compress code, create numbered fragments or wrappers, or relocate tests and styles solely to hit a number.
 
 ## Quality guide
 
-Record the exact command, its working directory, what it verifies, and any prerequisites. If CI already invokes it, identify the workflow and job. Include the responsibility review and applicable code or component size thresholds as a manual completion check. Point to the local coding standards for how to review static content, styles, and declarative data. Document the project's criteria for focused unit tests, integration tests across real boundaries, and E2E for critical user flows. An API-only project can exercise its public HTTP surface without a browser. Record database migration or rendering checks when those features exist or are planned.
+Organize checks by the behavior at risk. For each relevant stage (during an edit, before commit, before review, before release), name the smallest meaningful checks and when to expand them. Reuse the project's test or contribution guide. For the manual completion check, link to the project's own [size and responsibility rules](#review-size-and-responsibility) using a target-local path.
+
+- For a bug, reproduce it when feasible, repeat the same check after the fix and add a regression test when useful. For a contract change, verify both producer and consumer. Cover migrations, rendering or devices where relevant.
+- Separate isolated tests, integration with real dependencies, critical user journeys, manual acceptance and profiling. State expected outcomes and who confirms any manual step. Respect resource limits and external access requirements. A passing build alone cannot establish usability or acceptance.
+- Check scripts, underlying test targets and CI job steps, including their working directories. A placeholder script, empty suite or deploy-only workflow is insufficient evidence. Record exact commands, prerequisites and applicable CI jobs. Keep checks proportionate to risk. Avoid imposing full runs after every edit, arbitrary coverage targets or mandatory TDD.
 
 Use this form for each applicable check.
 
 ```markdown
-| Check | Command and working directory | Availability | When required |
+| Behavior and expected result | Command or manual steps, location and prerequisites | Availability | When required and where it runs |
 | --- | --- | --- | --- |
 ```
 
-- `existing` — A check already had the required command, configuration, and test surface in the project.
-- `configured` — This setup made the check runnable through the listed command. Name any known tool or runtime prerequisites.
+- `existing` — A check already had the required command, configuration and test surface or a defined manual procedure.
+- `configured` — This setup made the check runnable through the listed command or procedure. Name any known tool or runtime prerequisites.
 - `planned` — A required setup, test surface, or implementation is still missing. Name what is missing and label any suggested command as planned.
 
 Availability describes the project. Execution results belong in the setup report as `passed`, `failed`, `blocked`, or `not run`, supported by commands actually attempted and the relevant output. Preserve existing failing checks and report them separately from any regression caused by setup. Keep transient logs and run results out of the standing rules.
 
 ### Git workflow
 
-Write the project-specific [Git workflow](git.md) into the local quality or contributor guide and link to it from `AGENTS.md`. Reuse established project rules. For the default workflow, persist the initial worktree check, the choice to commit or review the diff, explicit approval after review, and the exception for a task that already includes commit authorization. Record selective staging, the message format, and separate authorization for push. The local rules must be usable without reading Poyehali again.
+Write the project-specific [Git workflow](git.md) into the local quality or contributor guide and link to it from `AGENTS.md`. Record the [agreed permissions](git.md#agree-on-agent-actions), including the point of human acceptance. Preserve established rules. For the default workflow, persist the initial worktree check, the choice to commit or review the diff, explicit approval after review, and the exception for a task that already includes commit authorization. Record selective staging, the message format, and separate authorization for push. The local rules must be usable without reading Poyehali again.
 
 Include the chosen integration branch, review requirements, and release tag convention where applicable. State which actions can trigger automation and which require separate authorization.
 
