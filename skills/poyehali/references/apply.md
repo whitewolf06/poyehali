@@ -1,10 +1,21 @@
 # Apply Poyehali
 
+## Review without writing
+
+Use this path on request, including after changes to the stack or delivery process. During setup reuse relevant findings. Do not schedule reviews or require the skill for everyday work.
+
+1. Confirm the actual checkout, branch and [read-only Git status](git.md#check-git-when-starting) of each target. Flag unavailable folders and different copies of the same project. Never silently substitute a sibling checkout.
+2. [Trace the instructions](documents.md#find-the-effective-instructions) for a representative task. Follow relevant links, anchors and imports. Check for conflicting scopes, duplicate guidance, stale paths and private notes exposed to Git.
+3. Compare documented responsibilities, tools, [checks](documents.md#quality-guide) and [permissions](git.md#agree-on-agent-actions) with representative code, manifests, test files and CI jobs. Follow command wrappers to their actual working directories. Distinguish placeholders and future plans from broken instructions. Treat local variations as valid when they meet the need.
+4. Report the [version evidence](documents.md#poyehali-version) separately from how well the rules fit. For each material gap cite a path or setting, consequence and smallest proposed correction. Note what is sound and what could not be verified. If everything fits, say so briefly.
+
+Inspect files and metadata only. Do not run project scripts, tests, generators or installs, edit files, initialize Git, stage changes, or stamp a version. Show proposed edits in chat if requested. Only an explicit request to apply changes starts the write workflow.
+
 ## Prepare and preview
 
 - Render the result for the decisions already made. Name the target, mode, and each intended create or edit. List the checks you can actually run and any prerequisites. Mention the Git workflow the target will use. Mark already-satisfied items as unchanged and omit them from the writes.
 - Find the project-owned document serving each purpose in [the document formats](documents.md). In an existing `AGENTS.md`, add or amend at most one section using the markers defined there. Keep existing content and ordering outside it. When the agreed update adds a new review requirement, include it in the existing local guidance. Keep an already complete file byte-for-byte.
-- Treat an existing managed section as project content. Preserve additions and update only text affected by a resolved decision. Preview any [version marker](documents.md#poyehali-version) change, including a first stamp on older rules. Avoid timestamps, generated progress logs, and formatting churn.
+- Treat an existing managed section as project content. Preserve additions and update only text affected by a resolved decision. When upgrading, summarize the relevant changes since the recorded version using available release notes or source evidence. If history is unknown, compare with the actual rules instead. Preview any [version marker](documents.md#poyehali-version) change, including a first stamp on older rules. Avoid timestamps, generated progress logs, and formatting churn.
 - For [multiple repositories](multi-repo.md), preview reads, writes and checks by folder. Apply the chosen placement to every document, adapter and version record. A read-only repository can supply evidence without receiving files.
 
 ## Separate setup from publication
@@ -31,5 +42,5 @@ When a prerequisite is missing, preserve valid independent work. Record a check 
 ## Record the applied version
 
 - In all three modes, record the version after successfully applying and verifying the agreed setup. On first adoption or a verified reapplication to unversioned rules, stamp the version just used. Never infer a historical version from the current installation, target Git history, or product version.
-- Keep the marker and source revision unchanged on a no-op, even if the available copy changed. Update them together for an explicit upgrade or an accepted substantive update. If the project records a newer version, flag it before applying and require an explicit downgrade decision.
+- Preserve an existing marker and its source revision on a no-op, even if the available copy changed. A missing marker alone never authorizes an upgrade. Update them together for an explicit upgrade or an accepted substantive update. If the project records a newer version, flag it before applying and require an explicit downgrade decision.
 - Leave the previous record intact on a preview, partial application, or failed or blocked required check. If the skill version is missing or invalid, report it and skip stamping. Recheck the affected files before recording, then verify the final diff and a single matching marker.

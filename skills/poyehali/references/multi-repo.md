@@ -2,6 +2,8 @@
 
 Use this when one project spans repositories or the user names a separate rules folder. Work within the folders the user put in scope. Check each [Git root and worktree](git.md#check-git-when-starting), including the proposed rules folder. Several paths in one worktree can be a monorepo. A list of open folders alone establishes neither project membership nor write access. Clarify ambiguous membership before inspecting unrelated code.
 
+[Trace existing rules and Git visibility](documents.md#find-the-effective-instructions) in each scoped checkout and the central folder. Verify the map against actual paths and worktrees. Highlight a personal file exposed to staging even if a central copy already exists. Preserve team and nested rules. For a review, describe current placement and stop before requesting a new choice.
+
 ## Choose where rules live
 
 If placement is open, ask in the user's language and wait for the choice before writing. Recommend the option that fits how people work. Accept a description in the user's own words.

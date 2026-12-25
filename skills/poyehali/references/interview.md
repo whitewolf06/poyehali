@@ -27,7 +27,7 @@ Accept a single answer covering multiple questions. Treat the audience labels as
 
 ### Application and stack
 
-Ask which kind of application the user wants and whether they prefer any languages or frameworks. When open, explicitly include web, native, a combination, and other options like a CLI, API, or library. Accept “help me choose” and move directly to recommendations when the use case is clear.
+Ask which kind of application the user wants. Reuse stated preferences. For a new web frontend, defer open framework and library choices to the [frontend question](#choose-a-frontend). Ask about other language or framework preferences where relevant. When open, explicitly include web, native, a combination, and other options like a CLI, API, or library. Accept “help me choose” and move directly to recommendations when the use case is clear.
 
 - **Known choices.** Keep partial answers. Rust alone leaves the application type open. A desktop app alone leaves the language open. For a mixed project, clarify what runs where only if it changes the design. A web UI inside an installed app and two separately delivered clients have different needs.
 - **Undecided.** If the brief is missing, ask for a sentence or two about who will use the product and what they need to do. Wait for the answer. Reuse an existing description. Ask about a constraint only if it changes the options. For example, establish the target OS before recommending a platform-specific toolkit.
@@ -44,10 +44,21 @@ Skip the opening survey. Identify the actual languages, entry points, clients, s
 
 ## Architecture and tools
 
-- **Vue preset.** For a new web frontend using Vue or a requested default web preset, offer **Use the preset** (recommended) or **Customize** if conventions remain open. Preview the [Vue preset](vue.md#default-preset) including Vue 3, strict TypeScript, pnpm, Legato UI, Antfu's ESLint preset, plain CSS, the recommended architecture and when Pinia would be used. Accepting the preset or requesting defaults resolves those choices in one answer. Preserve any explicit overrides.
+- **New frontend.** Use the [frontend question](#choose-a-frontend) once the application type is known, before asking for specific web tools. Skip it for an existing client and for settled or incompatible choices.
 - **Browser rendering.** Only for browser-facing pages, determine which routes need indexing or link previews and when their data is available. For Vue, recommend Vite SPA for a closed UI, Nuxt prerender for build-time public content, Nuxt SSR for request-time public content, and route-specific rendering when both types coexist. A static-only host constrains rendering and server routes.
 - **Desktop, CLI, or library.** For a desktop app, resolve relevant platforms, local integrations and what runs in the background using the [desktop guidance](native-desktop.md). For a CLI or library, identify its callers and input/output contract. Skip browser-specific questions for these targets.
 - **Backend and layout.** When server logic is needed, determine whether the UI and API need independent delivery, and where data and contracts belong. For a small Vue fullstack with one runtime, propose Nuxt server routes. For a separate API with an open stack, offer Python/FastAPI first and Go/`net/http` as a full alternative. A Python-dependent workload favors FastAPI. An existing Go team or a self-contained Go service favors Go. Choose repository layout separately from the runtime layout. Default to one repository for a new split UI/API owned by the same team, with separate app folders. Accept separate repositories when the user chooses them and name the target of each change.
+
+### Choose a frontend
+
+For a new web frontend, offer one question with two answers when the choice is open and the preset fits. Ask in the user's language.
+
+> Use the author's setup or choose another one? The preset includes Vue 3, strict TypeScript, pnpm, ESLint with Antfu's config, plain CSS and Legato UI, the author's component library.
+
+- **Use the author's setup.** Adopt the [Poyehali Vue preset](vue.md#default-preset) including Legato UI in one answer. Preserve explicit overrides. Skip follow-up questions about the included tools or alternative UI kits. Show the resolved choices in the preview.
+- **Choose another setup.** Keep any framework or design system already chosen. Ask only what is still open, such as the framework and whether a component library would help. Accept the team's components or no library. If the user wants advice, recommend an approach for the brief using the selected ecosystem's guidance. For example, PrimeVue is one option for Vue. A request to choose among frameworks can use the normal shortlist.
+
+Reuse an explicit request or applicable user preference for the author's setup without asking again. If a different setup was requested, the preset conflicts with known choices, or the user asked you to compare or recommend frontend stacks, go directly to the second path. Vue alone leaves the question open. A request to help pick the application type does not imply acceptance of a UI kit. Never introduce dependencies, theme settings, or instructions for an unselected library. Keep existing projects on their current stack unless a change is requested.
 
 ## How changes reach users
 
@@ -59,9 +70,17 @@ Use the answer to recommend one coherent plan. Start with the project's [Git wor
 
 When choices remain, offer **Accept recommendations**, **Customize** or **Show alternatives**. Only revisit the choices the user wants to change. A new reviewer may warrant a pull request. A need to test migrations may warrant staging even for one developer. Neither decision automatically changes versioning or release cadence. When a project grows, update only the affected decisions.
 
+Check [what the agent can do independently](git.md#agree-on-agent-actions). Reuse existing decisions about local commits, human acceptance and delivery. Clarify a missing boundary only if it changes this setup.
+
 ## Verification and depth
 
-Derive the baseline from real scripts and CI. Determine the first critical operation, plus any device, DB, migration, contract, or SSR check that changes the requirements. Use applicable profile defaults for a new project. Applying a default does not require a confirmation round. Offer the modes below only if the deliverable is still open.
+For an existing project, first [trace checks](documents.md#quality-guide) from manifests through tests and CI. Reuse established expectations. For a new project, if the main risk is unclear, ask one open question in the user's language.
+
+> What would be most painful to break in the first version, and how would you know it still works?
+
+Use the answer or the brief to recommend one proportionate plan and explain which failure it catches. Include relevant devices, contracts, migrations, DB or rendering dependencies. Explain when a test should be added and when it should run. If the user wants alternatives, offer a minimal smoke check plus critical logic, a balanced mix with integration and regression coverage, extended contract and end-to-end checks for higher risks, or their own approach. Skip the menu when the choice is clear.
+
+Testing policy is independent of setup depth. Offer the modes below only if the deliverable is still open.
 
 | Mode | Result |
 | --- | --- |
@@ -71,7 +90,7 @@ Derive the baseline from real scripts and CI. Determine the first critical opera
 
 ## Customize the Vue preset
 
-When the user chooses customization, ask only about undecided preferences. Offer the three [architecture layouts](vue.md#choose-the-architecture) with their tradeoffs. For styling offer plain CSS or SCSS, for lint offer Antfu or the user's preferred ESLint setup, and for client state offer local state or Pinia according to who needs it. Keep strict TypeScript as the recommendation and ask about changes to it only if the project has a constraint. Carry over the defaults for choices the user leaves as recommended.
+When customizing the author's preset, ask only about undecided preferences. Keep Legato UI unless the user explicitly chooses otherwise. Do not open a library survey for a change to another setting. For architecture changes, offer the three [architecture layouts](vue.md#choose-the-architecture) with their tradeoffs. For styling offer plain CSS or SCSS, for lint offer Antfu or the user's preferred ESLint setup, and for client state offer local state or Pinia according to who needs it. Keep strict TypeScript as the recommendation and ask about changes to it only if the project has a constraint. Carry over the defaults for choices the user leaves as recommended.
 
 ## Example
 
@@ -80,4 +99,4 @@ When the user chooses customization, ask only about undecided preferences. Offer
 > 1. How far should I go? **Agent rules** (recommended), rules plus configs, or a new local app scaffold.
 > 2. Which path should be the first browser smoke check? **Sign-in to the dashboard** (recommended), the public search path, or another flow you specify.
 
-A prompt such as “Rules only for a new internal inventory SPA. Use the default frontend preset, Vite, and no API” settles the preset, rendering, and scope. Derive the quality recommendations and proceed without a questionnaire.
+A prompt such as “Rules only for a new internal inventory SPA. Use the Poyehali Vue preset, Vite, and no API” settles the preset, rendering, and scope. Derive the quality recommendations and proceed without a questionnaire.

@@ -4,8 +4,8 @@
 
 - In the intended target, use `git rev-parse --show-toplevel` to find the worktree root. Compare it with the requested scope. A target subfolder can belong to an existing repository, and a worktree can have a `.git` file.
 - In a worktree, use `git status --short --branch --untracked-files=all` to see the branch and existing staged, unstaged, and untracked changes. Remember the baseline for paths you will touch. An initialized repository without a first commit is valid. If the root or branch is ambiguous, resolve the scope before changing Git state.
-- In [read-only repositories](multi-repo.md#apply-the-choice), use `git --no-optional-locks status --short --branch --untracked-files=all` to avoid writing an optional index refresh. Compare each worktree and index separately.
-- If Git reports that the target is outside a repository, propose `git init` for a new standalone project and run it when authorized. If Git itself is unavailable or Git status fails for another reason, report the limitation and continue setup that does not depend on Git.
+- For any inspection without writes, including [read-only repositories](multi-repo.md#apply-the-choice), use `git --no-optional-locks status --short --branch --untracked-files=all` to avoid writing an optional index refresh. Compare each worktree and index separately.
+- During setup only, if Git reports that the target is outside a repository, propose `git init` for a new standalone project and run it when authorized. If Git itself is unavailable or Git status fails for another reason, report the limitation and continue setup that does not depend on Git.
 
 ## Choose the integration workflow
 
@@ -14,6 +14,12 @@ Check the default branch, recent commits, relevant tags, contribution guide, and
 - For a new repository, suggest `main` as the integration branch. Direct commits can fit independent low-risk work when permitted. Recommend short-lived task branches and a PR or MR for parallel work, review, or protected branches.
 - Consider release or maintenance branches for supported versions that must receive fixes while development continues. Offer a structured workflow such as GitFlow only when its separate integration and stabilization branches solve an actual coordination need.
 - Keep branch, environment, and version decisions independent. Describe required checks, reviewers, and merge ownership. Do not change repository protections, create branches, or open reviews as a side effect of setup.
+
+## Agree on agent actions
+
+Read the applicable instructions and current request before asking. Respect scoped standing decisions, such as committing each verified step locally or waiting for the owner to try it first. If an unresolved choice changes the workflow, ask about that specific action, for example “After the checks pass, should I show the diff first or commit this step locally?” Keep the default below when there is no reason to customize.
+
+In the project's own guide, identify what the agent can do independently, when it should stop for review or manual acceptance, and which actions need a separate decision. Distinguish local checks, staging and commits, push, opening a review, merging, tagging, publishing and deployment. Include any known automation triggered by those actions. Proposing or recording a workflow does not authorize performing it now. Reuse authority already granted for the task. Keep private preferences in their approved location.
 
 ## Finish the task and offer a commit
 
