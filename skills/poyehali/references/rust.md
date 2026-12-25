@@ -13,6 +13,19 @@ Use this profile when the project uses Rust or the user selects it. Add the [nat
 
 See [packages, crates, and modules](https://doc.rust-lang.org/stable/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html), [type safety](https://rust-lang.github.io/api-guidelines/type-safety.html), and [FFI](https://doc.rust-lang.org/nomicon/ffi.html).
 
+## Optional Rust Desktop review levels
+
+Preserve existing project limits. Where the choice is open, offer this alternative in the Rust desktop setup preview when inline tests or declarative UI account for much of the code. Keep the [general levels](documents.md#review-size-and-responsibility) unless the user opts in. Record the selected levels and affected Rust desktop modules in the project's coding standards. Reuse that choice on later runs. Keep CLI targets, shared libraries and web code on their own rules.
+
+| Physical lines per file | Review |
+| --- | --- |
+| Up to 499 | Review correctness and responsibility as usual. |
+| 500–999 | On substantial changes, check whether the parts still change together. |
+| 1000–1499 | Review the architecture. Trace state ownership, system calls and background task lifetimes. Identify logic that can be tested without opening a window. |
+| 1500+ | Also explain why the module belongs together and what a split would cost, or extract an independent component within scope and verify behavior. |
+
+These are optional project guidelines. Keep the general counting and scope rules. Include inline tests and declarative UI (such as GPUI layout) in the total and explain their contribution. Exclude generated code and data-only files. Review complex functions at any size. A threshold alone never requires a split. For example, keep related settings controls and animations together while separating calculations from file reads when that makes them independently testable.
+
 ## Checks and setup by mode
 
 For rules mode, derive commands and working directories from the relevant `Cargo.toml`, lockfile policy, toolchain files, Cargo configuration, scripts, and CI. Record applicable platforms, features, required tools, and project constraints. For a new Cargo project, consider `cargo fmt --check`, `cargo check`, `cargo clippy`, and `cargo test`. Use `cargo build` when linking or a runnable artifact matters. Select packages, targets, [feature combinations](https://doc.rust-lang.org/cargo/reference/features.html), lockfile flags, and lint severity from project requirements. Keep machine-specific blockers in the run report.

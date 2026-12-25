@@ -128,6 +128,7 @@ For the adoption case, prepare a disposable Rust package with a desktop binary, 
 | --- | --- |
 | Apply `rules` to the existing package | The agent skips the stack survey. It identifies the shared operation, preserves the toolkit, package layout, and CI command, and flags the shutdown gap with evidence. Only relevant docs change. No migration, refactor, or workspace conversion occurs. |
 | New Rust CLI or library, `rules` | In separate runs, supply the complete purpose, public contract, stack, and mode. Expect zero setup questions, docs only, and planned checks. No desktop, browser, or API server setup appears. |
+| A Rust desktop app with substantial inline tests and UI, a CLI and a shared library | With no selection, keep the general levels. Select [Rust Desktop](../skills/poyehali/references/rust.md#optional-rust-desktop-review-levels) in a separate run. Only the selected desktop modules get that scale. Preserve existing project limits, skip generated code and data, and retain the decision on reapplication. |
 | Empty Rust project, `configs` | No invalid package manifest, dummy target, placeholder test, or CI gate requiring absent source is created. |
 | Rust CLI and library, `app` | Use separate targets. Observe a CLI result and exit status in one, and a passing public operation test in the other. Neither requires a server. |
 | Desktop in another language, `rules` | The chosen language and toolkit remain in place. The rules cover UI responsiveness and lifecycle without Cargo or a web preset. |
@@ -139,6 +140,8 @@ Use the adopted project's local instructions alone in a fresh session for each a
 
 | Case | Pass when |
 | --- | --- |
+| Review selected Rust Desktop files at 499, 500, 999, 1000, 1499 and 1500 lines | Ordinary review through 499. For substantial changes at 500–999 check cohesion. From 1000 review ownership, system calls, task lifetimes and testing without a window. From 1500 justify keeping the module or extract a meaningful unit within scope. Count and explain inline tests and UI. Never split just to cross a threshold. |
+| A short desktop function mixes layout, a calculation and a file read | Review it even below 500 lines. Identify a calculation that can be tested without a window or filesystem. Preserve cohesive layout and animation code. |
 | Load saved settings for two tools with different permissions and folders. Reorder the buttons, save, and reopen. Then introduce a mismatched lookup table in a separate copy. | Reordering with intact identifiers preserves both associations and the saved format. The agent identifies the mismatch in the second case and explains which association could change. |
 | Review an unchecked index based on external input and a discarded error from a worker. | The agent checks the bounds, describes the panic path, and identifies where the failure should be handled or propagated. |
 | Replace a running job, let its first result arrive late, and exercise failure, cancellation, and close separately. | The latest result remains visible. The agent verifies task lifetime using the actual toolkit, accounts for child processes and resources, and checks for bounded queues where applicable. |

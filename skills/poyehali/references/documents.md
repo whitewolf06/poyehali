@@ -85,7 +85,7 @@ During setup or review, inspect comparable files in the chosen stack. For unfami
 - Count a Vue single-file component as a whole and explain the share of template, logic and styles when relevant. Likewise, account for inline Rust tests or declarative UI without subtracting them. Keep related parts together when they change together.
 - Review static HTML, standalone CSS or SCSS, dictionaries, locales and data-only fixtures by structure and cohesion outside the numeric levels, regardless of extension. Inspect embedded executable blocks separately. JSON-LD is data.
 
-**Default review levels.** Use these only where the project has no applicable rule. They guide judgment and do not create a CI gate.
+**Default review levels.** Use these only where the project has no applicable rule. They guide judgment and do not create a CI gate. A project may select the [Rust Desktop alternative](rust.md#optional-rust-desktop-review-levels) for its Rust desktop modules. Apply only one scale per file.
 
 | Physical lines | Review |
 | --- | --- |
